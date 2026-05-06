@@ -1,24 +1,36 @@
 #include <windows.h>
 
 static void load_optiscaler_next_to_proxy(HINSTANCE self) {
+    static const wchar_t optiscaler_name[] = L"OptiScaler.dll";
+
     wchar_t path[MAX_PATH];
     DWORD len = GetModuleFileNameW(self, path, MAX_PATH);
 
     if (len > 0 && len < MAX_PATH) {
+        DWORD directory_len = 0;
+
         for (DWORD i = len; i > 0; --i) {
             if (path[i - 1] == L'\\' || path[i - 1] == L'/') {
-                path[i] = L'\0';
+                directory_len = i;
                 break;
             }
         }
 
-        lstrcatW(path, L"OptiScaler.dll");
-        if (LoadLibraryW(path) != NULL) {
-            return;
+        if (directory_len > 0) {
+            DWORD optiscaler_len = lstrlenW(optiscaler_name);
+
+            if (directory_len + optiscaler_len < MAX_PATH) {
+                path[directory_len] = L'\0';
+                lstrcpyW(path + directory_len, optiscaler_name);
+
+                if (LoadLibraryW(path) != NULL) {
+                    return;
+                }
+            }
         }
     }
 
-    LoadLibraryW(L"OptiScaler.dll");
+    LoadLibraryW(optiscaler_name);
 }
 
 BOOL WINAPI DllMain(HINSTANCE self, DWORD reason, LPVOID reserved) {

@@ -33,6 +33,7 @@
               -o NvLowLatencyVk.dll \
               src/proxy.c src/NvLowLatencyVk.def \
               -Wl,--out-implib,libNvLowLatencyVk.a
+            sh scripts/check-exports.sh NvLowLatencyVk.dll
             runHook postBuild
           '';
 
@@ -42,6 +43,12 @@
             install -Dm0644 libNvLowLatencyVk.a "$out/lib/libNvLowLatencyVk.a"
             runHook postInstall
           '';
+
+          meta = {
+            description = "Proxy NvLowLatencyVk DLL that loads OptiScaler and forwards NVIDIA Reflex Vulkan calls";
+            license = pkgs.lib.licenses.mit;
+            platforms = pkgs.lib.platforms.windows;
+          };
         };
 
         devShells.default = pkgs.mkShell {
