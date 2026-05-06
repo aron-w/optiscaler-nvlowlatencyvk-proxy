@@ -1,0 +1,12 @@
+LIBRARY "NvLowLatencyVk.dll"
+EXPORTS
+  NvLL_VK_DestroyLowLatencyDevice=NvLowLatencyVk_original.NvLL_VK_DestroyLowLatencyDevice
+  NvLL_VK_GetLatency=NvLowLatencyVk_original.NvLL_VK_GetLatency
+  NvLL_VK_GetSleepStatus=NvLowLatencyVk_original.NvLL_VK_GetSleepStatus
+  NvLL_VK_InitLowLatencyDevice=NvLowLatencyVk_original.NvLL_VK_InitLowLatencyDevice
+  NvLL_VK_Initialize=NvLowLatencyVk_original.NvLL_VK_Initialize
+  NvLL_VK_NotifyOutOfBandQueue=NvLowLatencyVk_original.NvLL_VK_NotifyOutOfBandQueue
+  NvLL_VK_SetLatencyMarker=NvLowLatencyVk_original.NvLL_VK_SetLatencyMarker
+  NvLL_VK_SetSleepMode=NvLowLatencyVk_original.NvLL_VK_SetSleepMode
+  NvLL_VK_Sleep=NvLowLatencyVk_original.NvLL_VK_Sleep
+  NvLL_VK_Unload=NvLowLatencyVk_original.NvLL_VK_Unload
