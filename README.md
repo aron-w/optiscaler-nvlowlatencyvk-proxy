@@ -28,6 +28,10 @@ result/NvLowLatencyVk.dll
 The build checks that the produced DLL forwards the expected Reflex Vulkan
 exports to `NvLowLatencyVk_original.dll`.
 
+Pull requests and pushes to `main` run the same build in GitHub Actions. Tags
+matching `v*`, such as `v0.1.0`, publish a GitHub Release with the DLL, a zip
+archive, and SHA-256 checksums.
+
 To inspect the export table manually:
 
 ```sh
